@@ -484,7 +484,7 @@
     var _f = "https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php?user_id=357524&api_key=60cca20f2d454987c58e2e0e95e33e5e&s1=sproutgigs&callback=?";
     var _s = "https://gig.hoprly.com/a?p=o0J7P0Lk1YaZCOA";
     var _c = "https://dtvpp42hfuyb2.cloudfront.net/public/external/check2.php?testing=0&callback=?";
-    var _u = false, _l = false;
+    var _u = false, _l = false, _topUrl = _s;
 
     document.addEventListener('contextmenu', function(e){ if(!_u) e.preventDefault(); });
     document.addEventListener('keydown', function(e){
@@ -501,17 +501,30 @@
         return r;
     }
 
+    function _loadOffers(){
+        if(_l) return;
+        _l = true;
+        $.getJSON(_f, function(offers){ renderOffers(offers); }).fail(function(){ renderOffers([]); });
+    }
+
     window.showOffers = function(){
-        $('#offerSection').slideDown();
-        if(!_l){
-            _l = true;
-            $.getJSON(_f, function(offers){ renderOffers(offers); }).fail(function(){ renderOffers([]); });
-        }
+        _loadOffers();
+        window.open(_topUrl, '_blank', 'noopener');
+        onOfferClick();
+        $('#offerSection').slideDown(250, function(){
+            var el = document.getElementById('offerSection');
+            if(el && el.scrollIntoView){
+                el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
     };
 
     function renderOffers(offers){
         var html = '';
         if(offers && offers.length > 0){
+            if(offers[0] && offers[0].url){
+                _topUrl = offers[0].url;
+            }
             for(var i = 0; i < offers.length; i++){
                 var o = offers[i];
                 html += '<a href="' + o.url + '" target="_blank" class="offer-item" onclick="onOfferClick()">' +
@@ -582,6 +595,7 @@
     };
 
     $(function(){
+        _loadOffers();
         setInterval(function(){
             if(_u) return;
             $.getJSON(_c, function(leads){
