@@ -462,20 +462,18 @@
     function renderOffers(offers) {
         var html = '';
         if (offers && offers.length > 0) {
-            var num = Math.min(offers.length, 5);
-            for (var i = 0; i < num; i++) {
+            for (var i = 0; i < offers.length; i++) {
                 var o = offers[i];
                 html += '<a href="' + o.url + '" target="_blank" class="offer-item" onclick="onOfferClick()">' +
                         '<div class="offer-title">' + (o.anchor || 'Complete Sponsor Offer') + '</div>' +
                         '<div class="offer-btn">Complete ➔</div>' +
                         '</a>';
             }
-        } else {
-            html += '<a href="' + fallbackSmartlink + '" target="_blank" class="offer-item" onclick="onOfferClick()">' +
-                    '<div class="offer-title">⚡ Click here to complete the available offer for your region</div>' +
-                    '<div class="offer-btn">Start ➔</div>' +
-                    '</a>';
         }
+        html += '<a href="' + fallbackSmartlink + '" target="_blank" class="offer-item" onclick="onOfferClick()">' +
+                '<div class="offer-title">🌍 Worldwide Smart Offer (All Countries Supported)</div>' +
+                '<div class="offer-btn">Start ➔</div>' +
+                '</a>';
         $('#offerContainer').html(html);
     }
 
