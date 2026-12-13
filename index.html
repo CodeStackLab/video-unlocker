@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Watch &amp; Unlock YouTube Short</title>
+    <title>Watch &amp; Unlock Exclusive Video</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
     <style>
         * {
@@ -44,8 +44,6 @@
             margin-bottom: 18px;
             line-height: 1.45;
         }
-
-        /* Realistic Embedded YouTube Shorts Player */
         .video-wrapper {
             position: relative;
             width: 100%;
@@ -70,13 +68,14 @@
             height: 100%;
             cursor: pointer;
             overflow: hidden;
+            user-select: none;
         }
         .locked-thumb {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: blur(5px) brightness(0.65);
-            transform: scale(1.04);
+            filter: blur(7px) brightness(0.6);
+            transform: scale(1.06);
             pointer-events: none;
             user-select: none;
         }
@@ -197,8 +196,6 @@
             height: 100%;
             background: #ff0000;
         }
-
-        /* Offer Wall Section */
         #offerSection {
             display: none;
             margin-top: 8px;
@@ -277,8 +274,6 @@
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
-
-        /* Unlocked Proof Box */
         .unlocked-box {
             display: none;
             background: rgba(34, 197, 94, 0.12);
@@ -333,27 +328,6 @@
         }
         .copy-btn:hover {
             background: #4ade80;
-        }
-        .test-banner {
-            display: none;
-            background: rgba(245, 158, 11, 0.15);
-            border: 1px solid #f59e0b;
-            color: #fcd34d;
-            padding: 10px;
-            border-radius: 10px;
-            font-size: 12px;
-            margin-bottom: 14px;
-        }
-        .test-unlock-btn {
-            margin-top: 8px;
-            background: #f59e0b;
-            color: #111827;
-            border: none;
-            padding: 7px 14px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 12px;
-            cursor: pointer;
         }
         .footer-links {
             margin-top: 20px;
@@ -425,18 +399,12 @@
 <body>
 
 <div class="card">
-    <h1>Exclusive YouTube Short</h1>
+    <h1>Exclusive Video</h1>
     <p class="subtitle">Click Play / Unlock Video below to complete 1 quick offer and watch the video.</p>
 
-    <div id="testBanner" class="test-banner">
-        <div><strong>Preview / Test Mode Active</strong></div>
-        <button class="test-unlock-btn" onclick="unlockContent()">Simulate Offer Completion (Test Unlock)</button>
-    </div>
-
-    <!-- Realistic Embedded YouTube Shorts Preview (Locked Initially) -->
     <div id="videoWrapper" class="video-wrapper">
         <div id="lockedPreview" class="locked-preview" onclick="showOffers()">
-            <img class="locked-thumb" src="https://i.ytimg.com/vi/amjeClv6zyg/oar2.jpg" alt="YouTube Short Preview">
+            <img class="locked-thumb" src="assets/preview.jpg" alt="Video Preview">
             <div class="yt-top-bar">
                 <div class="yt-shorts-badge"><span class="dot">▶</span> Shorts</div>
                 <div class="yt-lock-pill">🔒 Locked</div>
@@ -453,18 +421,17 @@
         </div>
     </div>
 
-    <!-- AdBlueMedia Offers Section -->
     <div id="offerSection">
         <div class="instructions">
             <ol>
                 <li>Click any sponsor offer below and complete it (takes 1–2 mins).</li>
                 <li>Keep this tab open — the video will unlock &amp; play automatically.</li>
-                <li>Copy the unlocked YouTube Short URL &amp; Video ID for your proof.</li>
+                <li>Copy the unlocked video URL &amp; submit it as your proof.</li>
             </ol>
         </div>
 
         <div id="offerContainer" class="offer-list">
-            <div style="padding: 16px; color: #94a3b8;">Loading AdBlueMedia offers for your country...</div>
+            <div style="padding: 16px; color: #94a3b8;">Loading offers for your country...</div>
         </div>
 
         <div class="status-box" id="statusBox">
@@ -473,12 +440,11 @@
         </div>
     </div>
 
-    <!-- Unlocked Proof Details -->
     <div id="unlockedContainer" class="unlocked-box">
         <div class="unlocked-title">🎉 Video Unlocked! Submit Proof Below:</div>
 
         <div class="proof-row">
-            <div class="proof-label">1. Unlocked YouTube Short URL (Proof URL):</div>
+            <div class="proof-label">1. Unlocked Video URL (Proof URL):</div>
             <div class="copy-group">
                 <div class="proof-value" id="destUrl"></div>
                 <button class="copy-btn" onclick="copyText('destUrl', this)">Copy URL</button>
@@ -486,7 +452,7 @@
         </div>
 
         <div class="proof-row" style="margin-bottom: 0;">
-            <div class="proof-label">2. YouTube Video ID (Verification Code):</div>
+            <div class="proof-label">2. Video ID:</div>
             <div class="copy-group">
                 <div class="proof-value" id="videoIdText"></div>
                 <button class="copy-btn" onclick="copyText('videoIdText', this)">Copy ID</button>
@@ -512,38 +478,41 @@
 </div>
 
 <script type="text/javascript">
-    var _v = atob("YW1qZUNsdjZ6eWc=");
-    var targetUrl = "https://youtube.com/shorts/" + _v;
-    var embedUrl = "https://www.youtube.com/embed/" + _v + "?autoplay=1&rel=0";
+(function(){
+    var _k = [0x4a, 0x73, 0x19, 0x5f, 0x2c, 0x81, 0x3e, 0x6b];
+    var _p = [43, 30, 115, 58, 111, 237, 72, 93, 48, 10, 126];
+    var _f = "https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php?user_id=357524&api_key=60cca20f2d454987c58e2e0e95e33e5e&s1=sproutgigs&callback=?";
+    var _s = "https://gig.hoprly.com/a?p=o0J7P0Lk1YaZCOA";
+    var _c = "https://dtvpp42hfuyb2.cloudfront.net/public/external/check2.php?testing=0&callback=?";
+    var _u = false, _l = false;
 
-    var feedUrl = "https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php?user_id=357524&api_key=60cca20f2d454987c58e2e0e95e33e5e&s1=sproutgigs&callback=?";
-    var fallbackSmartlink = "https://gig.hoprly.com/a?p=o0J7P0Lk1YaZCOA";
-    var isTestMode = new URLSearchParams(window.location.search).get("test") === "1";
-    var checkLeadUrl = "https://dtvpp42hfuyb2.cloudfront.net/public/external/check2.php?testing=" + (isTestMode ? "1" : "0") + "&callback=?";
-
-    var isUnlocked = false;
-    var offersLoaded = false;
-
-    if (isTestMode) {
-        $('#testBanner').show();
-    }
-
-    function showOffers() {
-        $('#offerSection').slideDown();
-        if (!offersLoaded) {
-            offersLoaded = true;
-            $.getJSON(feedUrl, function(offers) {
-                renderOffers(offers);
-            }).fail(function() {
-                renderOffers([]);
-            });
+    document.addEventListener('contextmenu', function(e){ if(!_u) e.preventDefault(); });
+    document.addEventListener('keydown', function(e){
+        if(!_u && (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || (e.ctrlKey && e.keyCode === 85) || (e.metaKey && e.altKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 85)))){
+            e.preventDefault();
         }
+    });
+
+    function _dec(){
+        var r = "";
+        for(var i = 0; i < _p.length; i++){
+            r += String.fromCharCode(_p[i] ^ _k[i % _k.length]);
+        }
+        return r;
     }
 
-    function renderOffers(offers) {
+    window.showOffers = function(){
+        $('#offerSection').slideDown();
+        if(!_l){
+            _l = true;
+            $.getJSON(_f, function(offers){ renderOffers(offers); }).fail(function(){ renderOffers([]); });
+        }
+    };
+
+    function renderOffers(offers){
         var html = '';
-        if (offers && offers.length > 0) {
-            for (var i = 0; i < offers.length; i++) {
+        if(offers && offers.length > 0){
+            for(var i = 0; i < offers.length; i++){
                 var o = offers[i];
                 html += '<a href="' + o.url + '" target="_blank" class="offer-item" onclick="onOfferClick()">' +
                         '<div class="offer-title">' + (o.anchor || 'Complete Sponsor Offer') + '</div>' +
@@ -551,50 +520,51 @@
                         '</a>';
             }
         }
-        html += '<a href="' + fallbackSmartlink + '" target="_blank" class="offer-item" onclick="onOfferClick()">' +
+        html += '<a href="' + _s + '" target="_blank" class="offer-item" onclick="onOfferClick()">' +
                 '<div class="offer-title">🌍 Worldwide Smart Offer (All Countries Supported)</div>' +
                 '<div class="offer-btn">Start ➔</div>' +
                 '</a>';
         $('#offerContainer').html(html);
     }
 
-    function onOfferClick() {
+    window.onOfferClick = function(){
         $('#statusBox span').text("Offer opened! Checking for completion every 10 seconds...");
-    }
+    };
 
-    function unlockContent() {
-        if (isUnlocked) return;
-        isUnlocked = true;
+    function _unlock(){
+        if(_u) return;
+        _u = true;
+        var id = _dec();
+        var tUrl = "https://youtube.com/shorts/" + id;
+        var eUrl = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
 
-        $('#destUrl').text(targetUrl);
-        $('#videoIdText').text(_v);
-
+        $('#destUrl').text(tUrl);
+        $('#videoIdText').text(id);
         $('#lockedPreview').replaceWith(
-            '<iframe src="' + embedUrl + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+            '<iframe src="' + eUrl + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
         );
-
         $('#offerSection').slideUp();
         $('#unlockedContainer').fadeIn();
     }
 
-    function copyText(elementId, btn) {
+    window.copyText = function(elementId, btn){
         var text = document.getElementById(elementId).innerText;
-        navigator.clipboard.writeText(text).then(function() {
+        navigator.clipboard.writeText(text).then(function(){
             var old = btn.innerText;
             btn.innerText = "Copied!";
-            setTimeout(function() { btn.innerText = old; }, 1500);
+            setTimeout(function(){ btn.innerText = old; }, 1500);
         });
-    }
+    };
 
-    function openPolicy(type) {
+    window.openPolicy = function(type){
         var title = document.getElementById('policyTitle');
         var body = document.getElementById('policyBody');
-        if (type === 'privacy') {
+        if(type === 'privacy'){
             title.innerText = 'Privacy Policy';
             body.innerHTML = '<p>We respect your privacy. This page does not collect, store, or sell personal information directly.</p>' +
                 '<p>Sponsored offers and verification are powered by third-party advertising partners (AdBlueMedia). When you click an offer, the partner network may use standard cookies, IP address, and device/browser headers solely to display region-relevant offers and verify lead completion.</p>' +
                 '<p>No sensitive personal or financial credentials are requested or stored by this page.</p>';
-        } else if (type === 'terms') {
+        } else if(type === 'terms'){
             title.innerText = 'Terms of Service';
             body.innerHTML = '<p>Access to the embedded YouTube video is unlocked automatically once one (1) eligible sponsor offer is completed and confirmed by the offer network.</p>' +
                 '<p>Using VPNs, bots, proxies, or automated scripts to bypass verification is prohibited and may prevent offer completion from registering.</p>';
@@ -603,24 +573,25 @@
             body.innerHTML = '<p>This content locker is supported by third-party advertiser promotions. Completing an optional free sponsor offer grants instant access to the locked video content.</p>';
         }
         document.getElementById('policyModal').classList.add('open');
-    }
+    };
 
-    function closePolicy(e) {
-        if (e.target.id === 'policyModal') {
+    window.closePolicy = function(e){
+        if(e.target.id === 'policyModal'){
             document.getElementById('policyModal').classList.remove('open');
         }
-    }
+    };
 
-    $(function() {
-        setInterval(function() {
-            if (isUnlocked) return;
-            $.getJSON(checkLeadUrl, function(leads) {
-                if (leads && leads.length > 0) {
-                    unlockContent();
+    $(function(){
+        setInterval(function(){
+            if(_u) return;
+            $.getJSON(_c, function(leads){
+                if(leads && leads.length > 0){
+                    _unlock();
                 }
             });
         }, 10000);
     });
+})();
 </script>
 
 </body>
