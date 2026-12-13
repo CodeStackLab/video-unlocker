@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unlock Exclusive Video</title>
+    <title>Unlock Exclusive YouTube Video</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
     <style>
         * {
@@ -22,45 +22,123 @@
             color: #f8fafc;
         }
         .card {
-            background: rgba(30, 41, 59, 0.85);
+            background: rgba(30, 41, 59, 0.9);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 20px;
             max-width: 480px;
             width: 100%;
-            padding: 32px 24px;
+            padding: 28px 24px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             text-align: center;
-        }
-        .icon {
-            width: 64px;
-            height: 64px;
-            background: rgba(239, 68, 68, 0.15);
-            color: #ef4444;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 28px;
         }
         h1 {
             font-size: 22px;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             color: #fff;
         }
         p.subtitle {
             font-size: 14px;
             color: #94a3b8;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
             line-height: 1.5;
         }
+        /* Embedded YouTube Video Container */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            height: 440px;
+            margin: 0 auto 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #020617;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        .video-locked-blur iframe,
+        .video-locked-blur .locked-preview {
+            filter: blur(14px) brightness(0.45);
+            pointer-events: none;
+            user-select: none;
+        }
+        .locked-preview {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #312e81 0%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lock-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 10;
+        }
+        .lock-badge {
+            width: 64px;
+            height: 64px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 2px solid #ef4444;
+            color: #fca5a5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+        .lock-overlay h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        .lock-overlay p {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+        .unlock-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: #fff;
+            border: none;
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .unlock-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(239, 68, 68, 0.5);
+        }
+
+        /* Offer Wall Section */
+        #offerSection {
+            display: none;
+            margin-top: 8px;
+        }
         .instructions {
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(15, 23, 42, 0.65);
             border-radius: 12px;
             padding: 14px;
-            margin-bottom: 24px;
+            margin-bottom: 16px;
             font-size: 13px;
             color: #cbd5e1;
             text-align: left;
@@ -70,19 +148,19 @@
             padding-left: 18px;
         }
         .instructions li {
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
         .offer-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 24px;
+            gap: 10px;
+            margin-bottom: 18px;
         }
         .offer-item {
             background: #1e293b;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
-            padding: 14px 16px;
+            padding: 13px 15px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -96,24 +174,24 @@
             transform: translateY(-2px);
         }
         .offer-title {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 600;
             text-align: left;
             flex: 1;
-            margin-right: 12px;
+            margin-right: 10px;
         }
         .offer-btn {
             background: #2563eb;
             color: white;
             font-size: 12px;
             font-weight: 600;
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 8px;
             white-space: nowrap;
         }
         .status-box {
             font-size: 13px;
-            color: #64748b;
+            color: #94a3b8;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -130,79 +208,180 @@
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
+
+        /* Unlocked Proof Box */
         .unlocked-box {
             display: none;
-            background: rgba(34, 197, 94, 0.15);
+            background: rgba(34, 197, 94, 0.12);
             border: 1px solid #22c55e;
-            border-radius: 12px;
-            padding: 20px;
-            margin-top: 16px;
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 10px;
+            text-align: left;
         }
         .unlocked-title {
-            color: #22c55e;
+            color: #4ade80;
             font-weight: 700;
             font-size: 16px;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            text-align: center;
         }
-        .unlocked-url {
-            word-break: break-all;
-            background: rgba(0,0,0,0.3);
-            padding: 10px;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 13px;
-            color: #86efac;
+        .proof-row {
             margin-bottom: 12px;
         }
-        .redirect-btn {
-            display: inline-block;
-            background: #22c55e;
-            color: #000;
-            font-weight: 700;
-            padding: 10px 20px;
+        .proof-label {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        .copy-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .proof-value {
+            flex: 1;
+            word-break: break-all;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 9px 11px;
             border-radius: 8px;
-            text-decoration: none;
+            font-family: monospace;
+            font-size: 12.5px;
+            color: #86efac;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .copy-btn {
+            background: #22c55e;
+            color: #052e16;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .copy-btn:hover {
+            background: #4ade80;
+        }
+        .test-banner {
+            display: none;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid #f59e0b;
+            color: #fcd34d;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+        .test-unlock-btn {
+            margin-top: 8px;
+            background: #f59e0b;
+            color: #111827;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
 
 <div class="card">
-    <div class="icon">🔒</div>
-    <h1>Unlock YouTube Video</h1>
-    <p class="subtitle">Complete 1 quick sponsor verification below to unlock the destination YouTube Short.</p>
+    <h1>Exclusive YouTube Short</h1>
+    <p class="subtitle">Unlock & watch the embedded video to get your verification URL & Video ID.</p>
 
-    <div class="instructions">
-        <ol>
-            <li>Click any offer below and follow the instructions.</li>
-            <li>Complete the offer (takes 1-2 minutes).</li>
-            <li>This page will automatically verify and unlock the video!</li>
-        </ol>
+    <div id="testBanner" class="test-banner">
+        <div><strong>Preview / Test Mode Active</strong></div>
+        <button class="test-unlock-btn" onclick="unlockContent()">Simulate Offer Completion (Test Unlock)</button>
     </div>
 
-    <div id="offerContainer" class="offer-list">
-        <div style="padding: 20px; color: #94a3b8;">Loading available offers for your country...</div>
+    <!-- Embedded YouTube Video Player (Locked Initially) -->
+    <div id="videoWrapper" class="video-wrapper video-locked-blur">
+        <div id="lockedPreview" class="locked-preview">
+            <span style="font-size: 48px; opacity: 0.4;">▶</span>
+        </div>
+        <div id="lockOverlay" class="lock-overlay">
+            <div class="lock-badge">🔒</div>
+            <h2>Video is Locked</h2>
+            <p>Complete 1 quick free sponsor offer to unlock and play this YouTube video.</p>
+            <button class="unlock-btn" onclick="showOffers()">🔓 Unlock Video</button>
+        </div>
     </div>
 
+    <!-- Offers Section (Shown after clicking Unlock Video) -->
+    <div id="offerSection">
+        <div class="instructions">
+            <ol>
+                <li>Click any sponsor offer below and complete it (takes 1–2 mins).</li>
+                <li>Keep this tab open — the video will unlock automatically once verified.</li>
+                <li>Copy the unlocked YouTube Short URL &amp; Video ID for your proof.</li>
+            </ol>
+        </div>
+
+        <div id="offerContainer" class="offer-list">
+            <div style="padding: 16px; color: #94a3b8;">Loading available offers for your country...</div>
+        </div>
+
+        <div class="status-box" id="statusBox">
+            <div class="spinner"></div>
+            <span>Waiting for offer completion...</span>
+        </div>
+    </div>
+
+    <!-- Unlocked Proof Details (Shown after offer completion) -->
     <div id="unlockedContainer" class="unlocked-box">
-        <div class="unlocked-title">🎉 Verification Successful! Content Unlocked:</div>
-        <div class="unlocked-url" id="destUrl">https://youtube.com/shorts/amjeClv6zyg?si=saUSLCKGfoeeu1u4</div>
-        <a href="https://youtube.com/shorts/amjeClv6zyg?si=saUSLCKGfoeeu1u4" target="_blank" class="redirect-btn">Go to YouTube Video ➔</a>
-        <p style="font-size: 12px; color: #94a3b8; margin-top: 10px;">Copy this link and submit it on SproutGigs!</p>
-    </div>
+        <div class="unlocked-title">🎉 Video Unlocked! Submit Proof Below:</div>
 
-    <div class="status-box" id="statusBox">
-        <div class="spinner"></div>
-        <span>Waiting for offer completion...</span>
+        <div class="proof-row">
+            <div class="proof-label">1. Unlocked YouTube Short URL (Proof URL):</div>
+            <div class="copy-group">
+                <div class="proof-value" id="destUrl">https://youtube.com/shorts/amjeClv6zyg</div>
+                <button class="copy-btn" onclick="copyText('destUrl', this)">Copy URL</button>
+            </div>
+        </div>
+
+        <div class="proof-row" style="margin-bottom: 0;">
+            <div class="proof-label">2. YouTube Video ID (Verification Code):</div>
+            <div class="copy-group">
+                <div class="proof-value" id="videoIdText">amjeClv6zyg</div>
+                <button class="copy-btn" onclick="copyText('videoIdText', this)">Copy ID</button>
+            </div>
+        </div>
     </div>
 </div>
 
 <script type="text/javascript">
-    var targetUrl = "https://youtube.com/shorts/amjeClv6zyg?si=saUSLCKGfoeeu1u4";
+    var videoId = "amjeClv6zyg";
+    var targetUrl = "https://youtube.com/shorts/" + videoId;
+    var embedUrl = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&rel=0";
+
     var feedUrl = "https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php?user_id=357524&api_key=60cca20f2d454987c58e2e0e95e33e5e&s1=sproutgigs&callback=?";
     var fallbackSmartlink = "https://gig.hoprly.com/a?p=o0J7P0Lk1YaZCOA";
-    var checkLeadUrl = "https://dtvpp42hfuyb2.cloudfront.net/public/external/check2.php?testing=0&callback=?";
+    var isTestMode = new URLSearchParams(window.location.search).get("test") === "1";
+    var checkLeadUrl = "https://dtvpp42hfuyb2.cloudfront.net/public/external/check2.php?testing=" + (isTestMode ? "1" : "0") + "&callback=?";
+
     var isUnlocked = false;
+    var offersLoaded = false;
+
+    if (isTestMode) {
+        $('#testBanner').show();
+    }
+
+    function showOffers() {
+        $('#offerSection').slideDown();
+        if (!offersLoaded) {
+            offersLoaded = true;
+            $.getJSON(feedUrl, function(offers) {
+                renderOffers(offers);
+            }).fail(function() {
+                renderOffers([]);
+            });
+        }
+    }
 
     function renderOffers(offers) {
         var html = '';
@@ -231,21 +410,28 @@
     function unlockContent() {
         if (isUnlocked) return;
         isUnlocked = true;
-        $('#offerContainer').hide();
-        $('#statusBox').hide();
+
+        // Remove blur & lock overlay, inject actual embedded YouTube iframe
+        $('#videoWrapper').removeClass('video-locked-blur');
+        $('#lockOverlay').fadeOut(200);
+        $('#lockedPreview').replaceWith(
+            '<iframe src="' + embedUrl + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+        );
+
+        $('#offerSection').slideUp();
         $('#unlockedContainer').fadeIn();
-        setTimeout(function() {
-            window.location.href = targetUrl;
-        }, 3000);
+    }
+
+    function copyText(elementId, btn) {
+        var text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text).then(function() {
+            var old = btn.innerText;
+            btn.innerText = "Copied!";
+            setTimeout(function() { btn.innerText = old; }, 1500);
+        });
     }
 
     $(function() {
-        $.getJSON(feedUrl, function(offers) {
-            renderOffers(offers);
-        }).fail(function() {
-            renderOffers([]);
-        });
-
         setInterval(function() {
             if (isUnlocked) return;
             $.getJSON(checkLeadUrl, function(leads) {
